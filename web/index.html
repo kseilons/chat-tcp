@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление плагинами чат-сервера</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔌 Управление плагинами чат-сервера</h1>
+            <div class="status" id="pluginStatus">
+                <span class="status-label">Статус:</span>
+                <span class="status-value" id="statusText">Загрузка...</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="editor-section">
+                <h2>Редактор кода плагина</h2>
+                <p class="hint">
+                    Напишите код плагина на C++. Плагин должен реализовывать функции из <code>plugin_interface.h</code>
+                </p>
+                
+                <textarea id="codeEditor" placeholder="Вставьте код плагина здесь...">#include "../plugin_interface.h"
+#include <string>
+
+static std::string result_buffer;
+
+extern "C" {
+
+void plugin_init() {
+    // Инициализация плагина
+}
+
+void plugin_cleanup() {
+    // Очистка ресурсов
+}
+
+const char* get_command_name() {
+    return "mycommand";  // Команда #mycommand
+}
+
+const char* process_message(const char* message, const char* sender) {
+    // Обработка сообщения (добавление/изменение тега)
+    result_buffer = "[TAG] ";
+    result_buffer += message;
+    return result_buffer.c_str();
+}
+
+const char* handle_command(const char* command, const char* sender) {
+    // Обработка команды
+    result_buffer = "SYSTEM:Команда выполнена!";
+    return result_buffer.c_str();
+}
+
+}</textarea>
+
+                <div class="button-group">
+                    <button id="compileBtn" class="btn btn-primary">
+                        🚀 Скомпилировать и загрузить
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        🗑️ Очистить плагин
+                    </button>
+                </div>
+
+                <div id="output" class="output"></div>
+            </section>
+
+            <section class="info-section">
+                <h2>📖 Справка по API плагинов</h2>
+                <div class="info-content">
+                    <h3>Обязательные функции:</h3>
+                    <ul>
+                        <li><code>void plugin_init()</code> - инициализация плагина</li>
+                        <li><code>void plugin_cleanup()</code> - очистка ресурсов</li>
+                        <li><code>const char* process_message(const char* message, const char* sender)</code> - обработка сообщения</li>
+                    </ul>
+
+                    <h3>Опциональные функции:</h3>
+                    <ul>
+                        <li><code>const char* get_command_name()</code> - имя команды (без #)</li>
+                        <li><code>const char* handle_command(const char* command, const char* sender)</code> - обработчик команды</li>
+                    </ul>
+
+                    <h3>Примеры задач:</h3>
+                    <ul>
+                        <li>Добавление тегов к сообщениям: <code>[LOGGED] message</code></li>
+                        <li>Команда #log - вывод истории сообщений</li>
+                        <li>Счетчик сообщений, фильтрация, изменение текста</li>
+                    </ul>
+
+                    <div class="warning">
+                        ⚠️ <strong>Важно:</strong> Плагин должен управлять памятью для возвращаемых строк. 
+                        Используйте статический буфер или глобальную переменную.
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

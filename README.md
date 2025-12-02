@@ -1,93 +1,200 @@
-# Web-socket-chat
+# Чат-сервер с динамическими плагинами
 
+Многопользовательский чат-сервер на C++ с поддержкой динамической загрузки плагинов через веб-интерфейс.
 
+## Возможности
 
-## Getting started
+- 🔌 **Динамические плагины** - загрузка .so библиотек в runtime
+- 🌐 **Веб-интерфейс** - управление плагинами через браузер
+- 💬 **Многопользовательский чат** - поддержка нескольких клиентов
+- 🏷️ **Обработка сообщений** - плагины могут добавлять/изменять теги
+- ⚡ **Кастомные команды** - плагины добавляют свои команды (например, #log)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Структура проекта
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/mif14777/web-socket-chat.git
-git branch -M main
-git push -uf origin main
+chat_with_so/
+├── main.cpp              # Точка входа
+├── server.cpp            # Чат-сервер
+├── plugin_interface.h    # API для плагинов
+├── plugin_manager.h/cpp  # Менеджер загрузки плагинов
+├── plugin_compiler.h/cpp # Компилятор плагинов
+├── web_server.h/cpp      # Веб-сервер для управления
+├── client.py             # Клиент на Python
+├── web/                  # Веб-интерфейс
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── plugins/              # Директория для плагинов
+│   └── example_plugin.cpp
+└── Makefile
 ```
 
-## Integrate with your tools
+## Установка и запуск
 
-* [Set up project integrations](https://gitlab.com/mif14777/web-socket-chat/-/settings/integrations)
+### 1. Компиляция сервера
 
-## Collaborate with your team
+```bash
+make
+```
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### 2. Компиляция примера плагина (опционально)
 
-## Test and Deploy
+```bash
+make example_plugin
+```
 
-Use the built-in continuous integration in GitLab.
+### 3. Запуск для тестирования (автоматический)
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Скрипт автоматически запустит сервер и 3 клиента в отдельных терминалах:
 
-***
+```bash
+./run_test.sh
+```
 
-# Editing this README
+### 4. Запуск вручную
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+#### Запуск сервера
 
-## Suggestions for a good README
+```bash
+make run
+# или
+./chat_server
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Сервер запустит:
+- Чат-сервер на порту **12345**
+- Веб-интерфейс на порту **8888**
 
-## Name
-Choose a self-explaining name for your project.
+#### Запуск клиента
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+В другом терминале:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+```bash
+python3 client.py
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+### 5. Открыть веб-интерфейс
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Откройте в браузере: [http://localhost:8888](http://localhost:8888)
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## Использование плагинов
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Через веб-интерфейс
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+1. Откройте http://localhost:8888
+2. Вставьте код плагина в редактор
+3. Нажмите "Скомпилировать и загрузить"
+4. Плагин будет скомпилирован и загружен без перезапуска сервера
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Пример плагина
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+```cpp
+#include "../plugin_interface.h"
+#include <string>
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+static std::string result_buffer;
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+extern "C" {
 
-## License
-For open source projects, say how it is licensed.
+void plugin_init() {
+    // Инициализация
+}
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+void plugin_cleanup() {
+    // Очистка
+}
+
+const char* get_command_name() {
+    return "log";  // Команда #log
+}
+
+const char* process_message(const char* message, const char* sender) {
+    // Добавляем тег к сообщению
+    result_buffer = "[LOGGED] ";
+    result_buffer += message;
+    return result_buffer.c_str();
+}
+
+const char* handle_command(const char* command, const char* sender) {
+    // Обработка команды #log
+    result_buffer = "SYSTEM:История сообщений...";
+    return result_buffer.c_str();
+}
+
+}
+```
+
+## API плагинов
+
+### Обязательные функции
+
+- `void plugin_init()` - инициализация плагина при загрузке
+- `void plugin_cleanup()` - очистка ресурсов при выгрузке
+- `const char* process_message(const char* message, const char* sender)` - обработка сообщения
+
+### Опциональные функции
+
+- `const char* get_command_name()` - имя команды (без #)
+- `const char* handle_command(const char* command, const char* sender)` - обработчик команды
+
+### Важно
+
+⚠️ **Управление памятью**: Плагин должен управлять памятью для возвращаемых строк. Используйте статический буфер:
+
+```cpp
+static std::string result_buffer;
+```
+
+## Примеры задач для плагинов
+
+1. Последнее сообщение пользователя
+2. Лог файл
+3. Счетчик числа сообщений
+4. От каких пользователей писались сообщения
+5. Вместо сообщения выводить только первые 2 и последние 2 буквы
+6. IP клиента
+7. Черный список слов
+8. Добавление номера к сообщению
+9. Переворот сообщения
+10. Изменение регистра (CAPS)
+
+## Требования
+
+- C++17 или новее
+- clang++ или g++
+- Python 3.x (для клиента)
+- macOS / Linux (Windows требует MinGW)
+
+## Очистка
+
+```bash
+make clean          # Удалить скомпилированные файлы
+make distclean      # Полная очистка
+```
+
+## Порты
+
+- **12345** - чат-сервер
+- **8888** - веб-интерфейс
+
+## Возможные проблемы
+
+### Порт занят
+
+Если порт 8888 занят, измените его в `main.cpp`:
+
+```cpp
+WebServer web_server(9999, &server);  // Используем порт 9999
+```
+
+### Ошибка компиляции плагина
+
+Убедитесь, что:
+- Установлен компилятор (clang++ или g++)
+- Код плагина включает `plugin_interface.h`
+- Функции объявлены в блоке `extern "C"`
+
+## Лицензия
+
+Учебный проект.
