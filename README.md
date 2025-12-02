@@ -13,9 +13,10 @@
 ## Структура проекта
 
 ```
-chat_with_so/
+web-socket-chat/
 ├── main.cpp              # Точка входа
 ├── server.cpp            # Чат-сервер
+├── chat_server.h         # Заголовок чат-сервера
 ├── plugin_interface.h    # API для плагинов
 ├── plugin_manager.h/cpp  # Менеджер загрузки плагинов
 ├── plugin_compiler.h/cpp # Компилятор плагинов
@@ -26,8 +27,14 @@ chat_with_so/
 │   ├── style.css
 │   └── script.js
 ├── plugins/              # Директория для плагинов
-│   └── example_plugin.cpp
-└── Makefile
+│   ├── example_plugin.cpp
+│   ├── last_message_plugin.cpp
+│   └── current_plugin.so # Текущий загруженный плагин
+├── compile_temp/         # Временные файлы компиляции
+├── run_test.sh           # Автоматическое тестирование
+├── start_test.sh         # Запуск тестовых клиентов
+├── Makefile
+└── README.md
 ```
 
 ## Установка и запуск
@@ -38,10 +45,14 @@ chat_with_so/
 make
 ```
 
-### 2. Компиляция примера плагина (опционально)
+### 2. Компиляция примеров плагинов (опционально)
 
 ```bash
+# Пример плагина с добавлением тега
 make example_plugin
+
+# Плагин последнего сообщения (нужно скомпилировать вручную)
+clang++ -std=c++17 -shared -fPIC -undefined dynamic_lookup -o plugins/last_message_plugin.so plugins/last_message_plugin.cpp
 ```
 
 ### 3. Запуск для тестирования (автоматический)
@@ -146,9 +157,16 @@ const char* handle_command(const char* command, const char* sender) {
 static std::string result_buffer;
 ```
 
-## Примеры задач для плагинов
+## Примеры плагинов
 
-1. Последнее сообщение пользователя
+### Встроенные примеры
+
+1. **example_plugin.cpp** - Добавляет тег `[LOGGED]` к сообщениям
+2. **last_message_plugin.cpp** - Сохраняет последнее сообщение пользователя
+
+### Идеи для новых плагинов
+
+1. ✅ Последнее сообщение пользователя (реализовано)
 2. Лог файл
 3. Счетчик числа сообщений
 4. От каких пользователей писались сообщения
