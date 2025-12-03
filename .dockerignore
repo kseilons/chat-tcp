@@ -1,0 +1,36 @@
+# Временные файлы компиляции
+*.o
+compile_temp/
+*.so
+
+# Скомпилированный сервер (будет собран в Docker)
+chat_server
+chat_server.exe
+
+# Git
+.git/
+.gitignore
+
+# Документация
+*.md
+!README.md
+
+# Тестовые скрипты
+*.sh
+client.py
+
+# Временные файлы
+-p/
+.DS_Store
+*.swp
+*.swo
+*~
+
+# IDE файлы
+.vscode/
+.idea/
+
+# Docker файлы
+Dockerfile
+.dockerignore
+
